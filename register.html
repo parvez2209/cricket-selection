@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<head>
+   
+    <title>Selection trails</title>
+</head>
+<body>
+    <center>
+    <h1> CHENNAI CRICKET ASSOCIATION ACADAMEY</h1>
+    <h2> Above 19 selection trails</h2>
+    <h2>📍 Metro truf vadachennai, near kaladipet metro</h2>
+    <style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right #d8dddf,#e5e9eb,#f8fbfc);
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:90%;
+    max-width:600px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    color:#640000;
+}
+h2{
+    text-align:center;
+    color:#640000;
+}
+label{
+    display:block;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#006400;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#008000;
+}
+
+#message{
+    text-align:center;
+    color:green;
+    margin-top:15px;
+    font-weight:bold;
+    }
+    </style>
+    <h2>Every great cricketer started with a dream. This is your opportunity to showcase your talent and take the first step towards success. Fill out the form and give your best on the field. Good luck!" 🏏🔥</h2>
+    <hr>
+    <h1> Registeration form</h1>
+    <form id="registrationForm">
+    <div class="container">
+        <tr>
+            <td>Name:</td> 
+            <td><input type=" text" id="name" required></td>
+        </tr>
+        <br>
+        <tr>
+            <td>Date of Birth: </td> 
+            <td><input type="date" id="Date" required</td>
+        </tr>
+        <br>
+        <tr>
+            <td>Gender:</td><td><input type="radio" name="Gender">Male    <input type="radio" name="Gender">Female </td>
+
+        </tr>
+        <br>
+        <tr>
+            <td> Address: </td><input type="text" id="address" required>
+        </tr>
+        <br>
+        <tr>
+            <td>phone number</td><input type="number" id="number" required>
+        </tr>
+        <br>
+        <tr>
+            <td> District: </td><input type="text" id="District" required
+            >
+        </tr>
+        <br>
+        <tr>
+                  <td>  <label>Batting Style</label>
+        <select id="batting">
+            <option>Select</option>
+            <option>Right Hand Bat</option>
+            <option>Left Hand Bat</option>
+        </select></td>
+        </tr>
+        <br>
+<tr>
+     <td>  <label>Bowling Style</label>
+        <select id="bowling">
+             <option>Select</option>
+            <option>Right Arm Fast</option>
+            <option>Left Arm Fast</option>
+            <option>Right Arm Spin</option>
+            <option>Left Arm Spin</option>
+        </select></td>
+</tr>
+<br>
+<tr>
+        <td><label>Playing Role</label>
+        <select id="role">
+             <option>Select</option>
+            <option>Batsman</option>
+            <option>Bowler</option>
+            <option>All Rounder</option>
+            <option>Wicket Keeper</option>
+        </select></td>
+</tr>
+<br>
+     <tr>   <td><label>Cricket Experience</label>
+        <textarea id="experience"></textarea></td>
+</tr>
+<br>
+        <button type="submit">Register</button>
+        <p id="message"></p>
+</form>
+        </div>
+    <a href="index.html">Home</a>
+<script>
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event){
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+     localStorage.setItem("playerName",name)
+    document.getElementById("message").innerHTML =
+    "✅ Thank You " + name +
+    "! Your registration has been submitted successfully.";
+
+    document.getElementById("registrationForm").reset();
+});
+</script>
+
+    </center>
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDKl2BeknSHgTKgbl2n_mbSXJhcX3lx3xA",
+  authDomain: "cricket-2209.firebaseapp.com",
+  projectId: "cricket-2209",
+  storageBucket: "cricket-2209.firebasestorage.app",
+  messagingSenderId: "134924900528",
+  appId: "1:134924900528:web:79c2674e270c9a8b904375"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+document.getElementById("registrationForm")
+.addEventListener("submit", async function(event){
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let mobile = document.getElementById("mobile").value;
+    let district = document.getElementById("district").value;
+
+    try {
+
+        await addDoc(collection(db, "players"), {
+            name: name,
+            mobile: mobile,
+            district: district,
+            date: new Date()
+        });
+
+        alert("Registration Successful!");
+
+        document.getElementById("registrationForm").reset();
+
+    } catch(error) {
+
+        alert("Error: " + error.message);
+
+    }
+
+});
+
+</script>
+</body>
+</html>
