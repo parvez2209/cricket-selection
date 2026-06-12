@@ -145,20 +145,7 @@ button:hover{
 </form>
         </div>
     <a href="index.html">Home</a>
-<script>
-document.getElementById("registrationForm")
-.addEventListener("submit", function(event){
-    event.preventDefault();
 
-    let name = document.getElementById("name").value;
-     localStorage.setItem("playerName",name)
-    document.getElementById("message").innerHTML =
-    "✅ Thank You " + name +
-    "! Your registration has been submitted successfully.";
-
-    document.getElementById("registrationForm").reset();
-});
-</script>
 
     </center>
 <script type="module">
@@ -184,15 +171,18 @@ document.getElementById("registrationForm")
     event.preventDefault();
 
     let name = document.getElementById("name").value;
-    let mobile = document.getElementById("mobile").value;
+    let mobile = document.getElementById("number").value;
     let district = document.getElementById("district").value;
+   let batting = document.getElementById("batting").value;
+    let bowling = document.getElementById("bowling").value;
+    let Playing Role = document.getElementById("Role").value;
 
     try {
 
         await addDoc(collection(db, "players"), {
             name: name,
-            mobile: mobile,
-            district: district,
+            mobile: number,
+            district: District,
             date: new Date()
         });
 
